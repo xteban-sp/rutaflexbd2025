@@ -5,6 +5,9 @@ import org.springframework.stereotype.Service;
 import upeu.edu.pe.rutaflexbd.entity.Detalle;
 import upeu.edu.pe.rutaflexbd.repository.DetalleRepository;
 import upeu.edu.pe.rutaflexbd.mapper.DetalleMapper;
+import upeu.edu.pe.rutaflexbd.repository.EstadoRepository;
+import upeu.edu.pe.rutaflexbd.repository.ServicioRepository;
+import upeu.edu.pe.rutaflexbd.repository.TiendaRepository;
 import upeu.edu.pe.rutaflexbd.service.service.DetalleService;
 import upeu.edu.pe.rutaflexbd.service.base.GenericService;
 import upeu.edu.pe.rutaflexbd.dto.DetalleDTO;
@@ -21,13 +24,42 @@ public class DetalleServiceImpl implements DetalleService {
 
     @Autowired
     private DetalleMapper mapper;
+    @Autowired
+    private ServicioRepository servicioRepository;
+    @Autowired
+    private TiendaRepository tiendaRepository;
+    @Autowired
+    private EstadoRepository estadoRepository;
 
     @Override
     public DetalleDTO create(DetalleDTO dto) throws ServiceException {
         try {
-            Detalle entity = mapper.toEntity(dto);
+            Detalle entity = new Detalle();
+
+            // Campos simples
+            entity.setCodEntrega(dto.getCodEntrega());
+            entity.setPeso(dto.getPeso());
+            entity.setRuta(dto.getRuta());
+            entity.setVolumenM3(dto.getVolumenM3());
+            entity.setAlmacen(dto.getAlmacen());
+            entity.setVhInicio(dto.getVhInicio());
+            entity.setVhFinal(dto.getVhFinal());
+            entity.setObservacionCliente(dto.getObservacionCliente());
+
+            // Relaciones: solo usa los IDs
+            if (dto.getServicio() != null && dto.getServicio().getIdServicio() != null) {
+                entity.setServicio(servicioRepository.getReferenceById(dto.getServicio().getIdServicio()));
+            }
+            if (dto.getTienda() != null && dto.getTienda().getIdTienda() != null) {
+                entity.setTienda(tiendaRepository.getReferenceById(dto.getTienda().getIdTienda()));
+            }
+            if (dto.getEstado() != null && dto.getEstado().getIdEstado() != null) {
+                entity.setEstado(estadoRepository.getReferenceById(dto.getEstado().getIdEstado()));
+            }
+
             Detalle saved = repository.save(entity);
-            return mapper.toDTO(saved);
+            return mapper.toDTO(saved); // ← Aquí SÍ usas el mapper (para la respuesta)
+
         } catch (Exception e) {
             throw new ServiceException("Error al crear Detalle", e);
         }

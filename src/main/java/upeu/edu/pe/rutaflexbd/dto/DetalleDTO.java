@@ -1,7 +1,9 @@
 package upeu.edu.pe.rutaflexbd.dto;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import upeu.edu.pe.rutaflexbd.entity.Servicio;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -16,7 +18,7 @@ public class DetalleDTO {
     private String vhInicio;
     private String vhFinal;
     private String observacionCliente;
-    private Long idServicio;   // Solo ID para evitar anidación profunda
+    private ServicioDTO servicio;
     private TiendaDTO tienda;
     private EstadoDTO estado;
 }

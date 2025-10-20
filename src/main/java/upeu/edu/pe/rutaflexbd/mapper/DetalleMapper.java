@@ -19,6 +19,8 @@ public class DetalleMapper implements BaseMappers<Detalle, DetalleDTO> {
 
     @Autowired
     private EstadoMapper estadoMapper;
+    @Autowired
+    private ServicioMapper servicioMapper;
 
     @Override
     public DetalleDTO toDTO(Detalle entity) {
@@ -33,7 +35,7 @@ public class DetalleMapper implements BaseMappers<Detalle, DetalleDTO> {
         dto.setVhInicio(entity.getVhInicio());
         dto.setVhFinal(entity.getVhFinal());
         dto.setObservacionCliente(entity.getObservacionCliente());
-        dto.setIdServicio(entity.getServicio() != null ? entity.getServicio().getIdServicio() : null);
+        dto.setServicio(servicioMapper.toDTO(entity.getServicio()));
         dto.setTienda(tiendaMapper.toDTO(entity.getTienda()));
         dto.setEstado(estadoMapper.toDTO(entity.getEstado()));
         return dto;

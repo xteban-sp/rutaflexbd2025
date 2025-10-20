@@ -1,5 +1,6 @@
 package upeu.edu.pe.rutaflexbd.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -53,6 +54,7 @@ public class Detalle {
     @NotNull(message = "El servicio es obligatorio")
     @ManyToOne
     @JoinColumn(name = "IDSERVICIO", nullable = false)
+    @JsonIgnoreProperties("detalles") // ← Ignora la propiedad "detalles" del Servicio
     private Servicio servicio;
 
     @NotNull(message = "La tienda es obligatoria")

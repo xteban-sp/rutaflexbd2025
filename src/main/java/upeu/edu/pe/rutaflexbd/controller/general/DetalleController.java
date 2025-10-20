@@ -51,19 +51,8 @@ public class DetalleController {
     @PostMapping
     public ResponseEntity<?> create(@RequestBody DetalleDTO dto) {
         try {
-            logger.info("Creando nuevo detalle");
-
-            if (dto.getCodEntrega() == null || dto.getCodEntrega().trim().isEmpty()) {
-                return ResponseEntity.badRequest().body("El código de entrega es obligatorio");
-            }
-            if (dto.getPeso() == null || dto.getPeso() <= 0) {
-                return ResponseEntity.badRequest().body("El peso debe ser un número positivo");
-            }
-            if (dto.getRuta() == null || dto.getRuta().trim().isEmpty()) {
-                return ResponseEntity.badRequest().body("La ruta es obligatoria");
-            }
-            if (dto.getVolumenM3() == null || dto.getVolumenM3() <= 0) {
-                return ResponseEntity.badRequest().body("El volumen debe ser un número positivo");
+            if (dto.getServicio() == null || dto.getServicio().getIdServicio() == null) {
+                return ResponseEntity.badRequest().body("El ID del servicio es obligatorio");
             }
             if (dto.getTienda() == null || dto.getTienda().getIdTienda() == null) {
                 return ResponseEntity.badRequest().body("El ID de la tienda es obligatorio");
@@ -73,16 +62,10 @@ public class DetalleController {
             }
 
             DetalleDTO created = detalleService.create(dto);
-            logger.info("Detalle creado exitosamente con id: {}", created.getIdDetalle());
             return new ResponseEntity<>(created, HttpStatus.CREATED);
 
         } catch (ServiceException e) {
-            logger.error("Error al crear detalle: {}", e.getMessage());
             return ResponseEntity.badRequest().body("Error: " + e.getMessage());
-        } catch (Exception e) {
-            logger.error("Error inesperado al crear detalle: {}", e.getMessage());
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error interno del servidor");
         }
     }
 
